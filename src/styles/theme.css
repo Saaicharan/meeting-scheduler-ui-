@@ -1,0 +1,139 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 14px;
+
+  /* Teams dark palette */
+  --t-bg-1: #1b1b1b;
+  --t-bg-2: #292828;
+  --t-bg-3: #323131;
+  --t-bg-hover: #3d3d3d;
+  --t-bg-active: #4f4e4d;
+  --t-surface: #292828;
+  --t-border: #3b3a39;
+  --t-border-subtle: #323131;
+
+  --t-text: #ffffff;
+  --t-text-secondary: #c8c6c4;
+  --t-text-tertiary: #8a8886;
+  --t-text-disabled: #605e5c;
+
+  --t-brand: #6264a7;
+  --t-brand-hover: #7b83eb;
+  --t-brand-bg: rgba(98, 100, 167, 0.15);
+
+  --t-green: #92c353;
+  --t-green-bg: rgba(146, 195, 83, 0.12);
+  --t-yellow: #ffaa44;
+  --t-yellow-bg: rgba(255, 170, 68, 0.12);
+  --t-red: #c4314b;
+  --t-red-bg: rgba(196, 49, 75, 0.12);
+
+  /* Mapped for shadcn compatibility */
+  --background: var(--t-bg-1);
+  --foreground: var(--t-text);
+  --card: var(--t-bg-2);
+  --card-foreground: var(--t-text);
+  --popover: var(--t-bg-2);
+  --popover-foreground: var(--t-text);
+  --primary: var(--t-brand);
+  --primary-foreground: #ffffff;
+  --secondary: var(--t-bg-3);
+  --secondary-foreground: var(--t-text);
+  --muted: var(--t-bg-3);
+  --muted-foreground: var(--t-text-secondary);
+  --accent: var(--t-bg-hover);
+  --accent-foreground: var(--t-text);
+  --destructive: var(--t-red);
+  --destructive-foreground: #ffffff;
+  --border: var(--t-border);
+  --input: var(--t-border);
+  --ring: var(--t-brand);
+  --radius: 4px;
+  --font-weight-medium: 600;
+  --font-weight-normal: 400;
+}
+
+/* Dark mode uses the same tokens (Teams dark is the only theme) */
+.dark {
+  --background: var(--t-bg-1);
+  --foreground: var(--t-text);
+  --card: var(--t-bg-2);
+  --card-foreground: var(--t-text);
+  --popover: var(--t-bg-2);
+  --popover-foreground: var(--t-text);
+  --primary: var(--t-brand);
+  --primary-foreground: #ffffff;
+  --secondary: var(--t-bg-3);
+  --secondary-foreground: var(--t-text);
+  --muted: var(--t-bg-3);
+  --muted-foreground: var(--t-text-secondary);
+  --accent: var(--t-bg-hover);
+  --accent-foreground: var(--t-text);
+  --destructive: var(--t-red);
+  --destructive-foreground: #ffffff;
+  --border: var(--t-border);
+  --input: var(--t-border);
+  --ring: var(--t-brand);
+  --font-weight-medium: 600;
+  --font-weight-normal: 400;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius));
+  --radius-md: calc(var(--radius));
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  /* Teams-style scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--t-bg-hover);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--t-text-tertiary);
+  }
+}
